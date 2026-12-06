@@ -40,3 +40,9 @@ export type GalleryPhoto = {
   imageUrl: string;
   caption?: string;
 };
+
+export type GalleryAlbum = {
+  id: string;
+  title: string;
+  photos: GalleryPhoto[];
+};

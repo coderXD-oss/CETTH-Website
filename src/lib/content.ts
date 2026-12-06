@@ -4,12 +4,14 @@ import {
   committees,
   allEvents,
   allProjects,
+  galleryAlbums,
 } from "@/data/content";
 import type {
   BoardMember,
   Committee,
   CetthEvent,
   Project,
+  GalleryAlbum,
 } from "@/types/content";
 
 // Phase 3: replace the bodies of these functions with Supabase queries.
@@ -63,4 +65,8 @@ export async function getProjectBySlug(
   slug: string,
 ): Promise<Project | null> {
   return allProjects.find((project) => project.slug === slug) ?? null;
+}
+
+export async function getGalleryAlbums(): Promise<GalleryAlbum[]> {
+  return galleryAlbums.filter((album) => album.photos.length > 0);
 }

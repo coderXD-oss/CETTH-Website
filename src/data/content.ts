@@ -3,6 +3,7 @@ import type {
   Committee,
   CetthEvent,
   Project,
+  GalleryAlbum,
   GalleryPhoto,
 } from "@/types/content";
 
@@ -60,6 +61,7 @@ export const committees: Committee[] = [
 export const upcomingEvents: CetthEvent[] = [];
 export const featuredProjects: Project[] = [];
 export const galleryPreview: GalleryPhoto[] = [];
+export const galleryAlbums: GalleryAlbum[] = [];
 
 export const allEvents: CetthEvent[] = [];
 export const allProjects: Project[] = [];
