@@ -33,6 +33,7 @@ export type Project = {
   slug: string;
   coverUrl?: string;
   description?: string;
+  isFeatured?: boolean;
 };
 
 export type GalleryPhoto = {

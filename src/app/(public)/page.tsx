@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/hero";
 import { IntroSection } from "@/components/intro-section";
 import { CommitteesSection } from "@/components/committees-section";
@@ -7,24 +8,51 @@ import { ExecutiveSection } from "@/components/executive-section";
 import { GalleryPreview } from "@/components/gallery-preview";
 import { JoinCTA } from "@/components/join-cta";
 import {
-  boardMembers,
-  committees,
-  featuredProjects,
-  upcomingEvents,
-  galleryPreview,
-} from "@/data/content";
+  getBoardMembers,
+  getCommittees,
+  getFeaturedProjects,
+  getGalleryPreview,
+  getUpcomingEvents,
+} from "@/lib/content";
+
+async function HomeSections() {
+  const [committees, projects, events, members, photos] = await Promise.all([
+    getCommittees(),
+    getFeaturedProjects(),
+    getUpcomingEvents(),
+    getBoardMembers(),
+    getGalleryPreview(),
+  ]);
+
+  return (
+    <>
+      <CommitteesSection committees={committees} />
+      <ProjectsSection projects={projects} />
+      <EventsSection events={events.slice(0, 3)} />
+      <ExecutiveSection members={members} />
+      <GalleryPreview photos={photos} />
+      <JoinCTA />
+    </>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <IntroSection />
-      <CommitteesSection committees={committees} />
-      <ProjectsSection projects={featuredProjects} />
-      <EventsSection events={upcomingEvents} />
-      <ExecutiveSection members={boardMembers} />
-      <GalleryPreview photos={galleryPreview} />
-      <JoinCTA />
+      <Suspense
+        fallback={
+          <div
+            className="py-16 text-center text-sm text-ink/60"
+            role="status"
+          >
+            Loading club content…
+          </div>
+        }
+      >
+        <HomeSections />
+      </Suspense>
     </>
   );
 }
