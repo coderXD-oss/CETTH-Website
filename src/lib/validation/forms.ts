@@ -12,8 +12,8 @@ export const joinSchema = z.object({
     .min(3, "Please enter your student ID.")
     .max(30, "Student ID is too long.")
     .regex(
-      /^[A-Za-z0-9/\-_. ]+$/,
-      "Student ID contains invalid characters.",
+      /^[A-Za-z]{3}-\d{2}-\d{2}-\d{4}$/,
+      "Please enter your student ID in the format LLL-YY-MM-NNNN.",
     ),
   email: z
     .string()
