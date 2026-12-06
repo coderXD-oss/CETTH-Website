@@ -5,6 +5,13 @@ export const siteConfig = {
   description:
     "CETTH supports tourism students at SLTC with skill development, professional growth and stronger links to the tourism industry.",
 
+  logo: {
+    src: "/logo/cetth-logo.png",
+    width: 359,
+    height: 143,
+    alt: "CETTH logo",
+  },
+
   hero: {
     // Proposed copy, not an officially approved slogan
     headline: "Beyond the Classroom. Into the World.",
