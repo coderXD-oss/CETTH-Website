@@ -23,6 +23,8 @@ export type CetthEvent = {
   location?: string;
   coverUrl?: string;
   description?: string;
+  registrationUrl?: string;
+  photos?: string[];
 };
 
 export type Project = {
